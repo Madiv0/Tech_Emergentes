@@ -28,4 +28,23 @@ Version du jeu : `code-couleurs-1.0`. API : `0.2`. Commit fonctionnel testé : `
 2. **Dialogue des règles sans nom accessible explicite** (`index.html`, élément `dialog#rules`). Il ne possède ni `aria-label`, ni `aria-labelledby`, ni attribut `title`. Le titre interne n’est pas relié au dialogue. Relier son titre avec `aria-labelledby`, puis contrôler le nom annoncé par un lecteur d’écran.
 3. **Débordement interne à 320 px** (`styles.css`, grille de l’historique). Mesures après une proposition : bord droit de la carte à 302 px, bord droit des indices à 319 px, soit 17 px de dépassement de la carte. Réduire ou rendre flexibles les espacements et colonnes de cette grille. Aucun constat de conformité WCAG complet ne découle de cette seule mesure.
 
-Ces corrections sont proposées, non appliquées : la présente étape porte sur la vérification. Restent notamment à exécuter un parcours complet avec lecteur d’écran, un audit manuel des critères applicables, les essais de zoom et de préférences d’affichage, un contexte de navigateur vierge et les contrôles sur les environnements externes demandés.
+Ces corrections n’étaient pas appliquées lors de l’audit de la version publiée ci-dessus. Leur réalisation locale, demandée ensuite par l’utilisateur, est documentée ci-dessous. Restent notamment à exécuter un parcours complet avec lecteur d’écran, un audit manuel des critères applicables, les essais de zoom et de préférences d’affichage, un contexte de navigateur vierge et les contrôles sur les environnements externes demandés.
+
+## Corrections locales vérifiées — 2 décembre 2026
+
+Cette section consigne les preuves locales recueillies avant publication. Après cette validation, l’utilisateur a demandé leur publication sur `main` le 2 décembre 2026 ; le tag `jalon-1` reste inchangé.
+
+| Défaut | Avant | Correction locale et preuve après |
+| --- | --- | --- |
+| Contraste des lettres blanches | Rouge 3,936:1 ; bleu 4,467:1 ; violet 4,012:1. | Fonds remplacés respectivement par `#c13f48`, `#386ba9` et `#805aa4`. Mesures depuis les styles calculés du navigateur : **5,157:1**, **5,463:1** et **5,362:1**. Les trois dépassent 4,5:1. |
+| Nom du dialogue | Aucun nom accessible explicite pour `dialog#rules`. | Ajout de `aria-labelledby="rules-title"` au dialogue et de `id="rules-title"` à son titre. Le sélecteur accessible `dialog`, nom « Les règles du jeu », trouve le dialogue visible. Échap le ferme et restitue le focus à `rules-open`, sans changer le compteur. |
+| Indices à 320 px | Indices dépassant la carte de 17 px. | Grille resserrée jusqu’à 360 px : colonnes 20 px / `minmax(0, 1fr)` / 60 px, pastilles historiques de 26 px et espacements réduits. À 320 px : carte à droite à 287 px, indices à 266 px ; à 360 px : carte à 327 px, indices à 306 px. Dans les deux cas, les indices restent 21 px à l’intérieur de la carte. Aucun débordement horizontal global mesuré ; inspection visuelle locale effectuée à 320 px. |
+
+Vérifications exécutées après correction :
+
+- `node --test game.test.js api/test-api.test.js` : **31 tests réussis, 0 échec**.
+- Page locale `api/browser-tests.html` : **19 vérifications réussies, 0 échec** dans le navigateur réel.
+- Secret rouge–rouge–bleu–orange et proposition de quatre rouges : résultat visible 2 bien placées, 0 mal placée, compteur 1/10. Démarrage, choix de couleur, validation, ouverture des règles, Échap et nouvelle partie contrôlés au clavier ; nouvelle partie à zéro, historique vide.
+- Modifications fonctionnelles limitées à `styles.css` et `index.html` ; moteur, logique de l’interface et API inchangés. Les README et le présent bilan sont actualisés pour consigner ces preuves.
+
+Limite : cette validation locale des trois corrections ne certifie pas l’accessibilité complète ; le déploiement GitHub Pages se contrôle séparément après publication du commit. Les limites de l’audit initial qui ne concernent pas ces trois défauts restent applicables.

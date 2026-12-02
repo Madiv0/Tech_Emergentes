@@ -87,6 +87,14 @@ Les méthodes sont `getConfig()` et `getState()` (synchrones), `startGame(option
 - Cache : lectures HTTP sans cache et rechargement vérifiés ; contexte de navigateur entièrement vierge non obtenu. Outil enseignant et environnements des deux architectures non fournis, donc non testés.
 - Accessibilité partielle : parcours Tab, sélection et validation au clavier, fermeture des règles par Échap et retour du focus vérifiés. Défauts relevés : contraste des lettres sur rouge, bleu et violet ; nom accessible du dialogue des règles ; débordement interne des indices à 320 px. L’accessibilité complète n’est pas validée et ces défauts restent à corriger. Voir [les preuves et limites détaillées](api/VERIFICATIONS.md).
 
+### 2 décembre 2026 — Correction locale des trois défauts relevés
+
+- Pastilles rouge, bleue et violette assombries en conservant les lettres blanches : contrastes mesurés dans le navigateur de **5,157:1**, **5,463:1** et **5,362:1**, contre 3,936:1, 4,467:1 et 4,012:1 avant correction. Ils dépassent le seuil de 4,5:1 pour ces lettres.
+- Dialogue des règles relié à son titre avec `aria-labelledby="rules-title"`. Son nom accessible « Les règles du jeu » est reconnu ; Échap ferme toujours le dialogue et rend le focus au bouton d’ouverture.
+- Grille de l’historique adaptée jusqu’à 360 px : colonne centrale flexible, espacements et pastilles réduits. À 320 px et 360 px, le bord droit des indices se situe désormais 21 px à l’intérieur de la carte ; aucun débordement horizontal global constaté.
+- Vérifications locales : **31 tests Node et 19 vérifications navigateur réussis**, scénario rouge–rouge–bleu–orange / quatre rouges toujours à 2/0, validation et nouvelle partie au clavier vérifiées. Le moteur et l’API ne sont pas modifiés. Voir [les preuves avant/après](api/VERIFICATIONS.md#corrections-locales-vérifiées--2-décembre-2026).
+- Ces corrections ont d’abord été validées uniquement en local. Leur publication sur `main` a ensuite été demandée par l’utilisateur le 2 décembre 2026, sans déplacement du tag `jalon-1`. Elles ne constituent pas une validation complète de l’accessibilité avec lecteur d’écran ou sur tous les environnements.
+
 ## Vérifications et limites
 
 Pour la version avec API commune, lancer **`node --test game.test.js api/test-api.test.js`**. Les résultats du 2 décembre 2026 et les contrôles navigateur sont détaillés dans [api/README.md](api/README.md). Les résultats datés du 20 novembre ci-dessous décrivent les étapes antérieures du projet.
