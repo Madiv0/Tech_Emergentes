@@ -19,7 +19,7 @@ test('les 1 679 616 paires : occurrences et positions',()=>{
 test('refus sans mutation, copies et secret caché',()=>{
  const game=fixedGame(),initial=JSON.stringify(game.snapshot());
  for(const guess of [null,[],[r,b,v],[r,b,v,j,o],[r,null,b,v],[r,'Rose',b,v],new Array(4)]){
-  const result=game.submit(guess);assert.equal(result.ok,false);assert.ok(result.error);assert.equal(JSON.stringify(game.snapshot()),initial);
+  const result=game.submit(guess);assert.equal(result.ok,false);assert.ok(result.error);assert.ok(result.lastError.code);assert.equal(JSON.stringify({...game.snapshot(),lastError:null}),initial);
  }
  const guess=[r,r,r,r];game.submit(guess);guess[0]=b;const state=game.snapshot();assert.equal(state.secret,null);assert.equal(state.history[0].guess[0],r);state.history[0].guess[0]=b;assert.equal(game.snapshot().history[0].guess[0],r);
 });
@@ -27,12 +27,12 @@ test('victoire aux essais 1 et 10 puis verrouillage',()=>{
  for(const winsAt of [1,10]){
   const game=fixedGame();for(let i=1;i<winsAt;i++)assert.equal(game.submit([o,o,o,o]).status,'playing');
   const result=game.submit([r,b,v,j]);assert.equal(result.status,'won');assert.equal(result.attempts,winsAt);assert.equal(Array.from(result.secret).join(','),[r,b,v,j].join(','));
-  const ended=JSON.stringify(game.snapshot());assert.equal(game.submit([r,b,v,j]).ok,false);assert.equal(JSON.stringify(game.snapshot()),ended);
+  const ended=JSON.stringify(game.snapshot());assert.equal(game.submit([r,b,v,j]).ok,false);assert.equal(game.snapshot().lastError.code,'game-finished');assert.equal(JSON.stringify({...game.snapshot(),lastError:null}),ended);
  }
 });
 test('défaite puis remise à zéro et nouveau tirage',()=>{
  const game=fixedGame();for(let i=0;i<10;i++)game.submit([o,o,o,o]);assert.equal(game.snapshot().status,'lost');assert.equal(game.snapshot().attempts,10);
- const ended=JSON.stringify(game.snapshot());assert.equal(game.submit([r,b,v,j]).ok,false);assert.equal(JSON.stringify(game.snapshot()),ended);
+ const ended=JSON.stringify(game.snapshot());assert.equal(game.submit([r,b,v,j]).ok,false);assert.equal(game.snapshot().lastError.code,'game-finished');assert.equal(JSON.stringify({...game.snapshot(),lastError:null}),ended);
  const reset=game.reset();assert.equal(reset.status,'playing');assert.equal(reset.history.length,0);assert.equal(reset.remaining,10);assert.equal(reset.secret,null);assert.equal(game.submit([o,COLORS[5],r,b]).status,'won');
 });
 test('tirage avec répétitions et rejet du biais',()=>{

@@ -35,18 +35,27 @@ Exemple 2 : secret rouge – rouge – bleu – vert ; proposition rouge – rou
 
 Source des règles : cahier des charges fourni par l’utilisateur dans la conversation Codex du 20 novembre 2026, y compris les deux exemples. Mastermind est la référence d’inspiration ; aucune règle additionnelle du jeu commercial n’est appliquée. Code et interface réalisés avec Codex, sans ressources graphiques ni bibliothèques tierces.
 
+Source de l’API commune : PDF fourni « API commune de test — Code secret en couleurs », contrat 0.2, édition Google 1.5, mise à jour du 28 octobre 2026, examiné le 2 décembre 2026.
+
 - index.html : structure et règles.
 - styles.css : présentation responsive, couleurs, focus.
 - game.js : moteur indépendant, tirage et API locale.
 - app.js : interactions et affichage.
 - game.test.js : tests du moteur et parcours du mode test avec une interface simulée sous Node.js.
+- api/ : API commune 0.2, tests du contrat, page de vérification navigateur et serveur statique local facultatif ; voir [api/README.md](api/README.md).
 - AGENTS.md : conventions réutilisables.
 
-## API JavaScript locale
+## API JavaScript du moteur et API commune 0.2
 
-Il n’y a pas de serveur ni d’API HTTP. Dans le navigateur, window.CodeCouleurs expose COLORS, MAX_ATTEMPTS, score(secret, guess) et createGame(). Les six identifiants sont exactement rouge, bleu, vert, jaune, orange, violet en minuscules et dans cet ordre.
+Il n’y a pas de serveur applicatif ni d’API HTTP métier. Dans le navigateur, window.CodeCouleurs expose COLORS, SECRET_LENGTH, MAX_ATTEMPTS, validateCode(code), score(secret, guess) et createGame(). Les six identifiants sont exactement rouge, bleu, vert, jaune, orange, violet en minuscules et dans cet ordre.
 
 createGame() renvoie submit(tableauDeQuatreCouleurs), snapshot(), reset(codeOptionnel) et prepareTest(). reset() conserve le tirage aléatoire normal ; reset(code) valide et copie le code choisi avant toute mutation, ou lève TypeError si ce code est invalide. prepareTest() vide la partie et passe au statut setup, sans tirer de code ni autoriser de proposition. Un état contient status (setup, playing, won, lost), attempts, remaining, history et secret. Chaque entrée d’historique contient guess, wellPlaced et misplaced. submit ajoute ok et, en cas de refus, error. secret vaut null pendant la préparation et en cours de jeu, puis contient le code à la fin. Les instantanés sont des copies ; le secret est conservé dans une fermeture JavaScript. score lève TypeError si un code est invalide. En CommonJS, importer le moteur avec require('./game.js').
+
+Le moteur conserve également `lastError` avec un code normalisé et un message. Un refus de proposition peut uniquement modifier cette dernière erreur. `createGame({autoStart: false})` prépare une partie sans code tiré ; `validateCode` permet à l’adaptateur de réutiliser la validation du moteur.
+
+L’API commune demandée par le contrat 0.2 est distincte de cet accès interne au moteur : ouvrir le jeu avec **`?test=1`** expose **`window.codeSecretTest`** (`version: "0.2"`) après le premier rendu, sur **la même instance de partie que l’interface**. Sans ce paramètre, cet objet est absent. En mode API, le jeu est initialement `not-started`, la bascule est ON et le titre est marqué (test). Aucun secret n’est mémorisé d’un précédent chargement.
+
+Les méthodes sont `getConfig()` et `getState()` (synchrones), `startGame(options?)` et `submitGuess(guess)` (promesses). `startGame({secret: [...]})` impose un code, tandis que `startGame()`, `startGame(undefined)` et `startGame({})` tirent un code aléatoire. Les états contiennent `status`, `attempts`, `history: [{guess, result}]`, `lastGuess`, `lastResult` et `lastError`, sans champ `secret` ou `solution`. Pour respecter le contrat, la révélation finale indépendante du code est masquée en mode API ; hors de ce mode, le fonctionnement existant est conservé. Voir [l’utilisation, les erreurs et les commandes de vérification](api/README.md).
 
 ## Historique des choix et modifications avec Codex
 
@@ -62,7 +71,18 @@ createGame() renvoie submit(tableauDeQuatreCouleurs), snapshot(), reset(codeOpti
 - Ajout des tests exhaustifs de toutes les paires de codes et des transitions de partie.
 - Ajout à la demande de l’utilisateur du mode test manuel ON/OFF : code choisi et validé par le testeur, titre marqué (test), règles de partie inchangées. Version conservée à 1.0.
 
+### 2 décembre 2026 — Intégration du contrat API 0.2
+
+- Existant constaté : moteur partagé, palette exacte, répétitions, dix essais, test manuel et huit tests réussis. Manquaient l’objet commun, l’activation par URL, le format d’état, les promesses et les erreurs normalisées.
+- Ajout de `api/` et chargement de l’adaptateur avant l’interface. `window.codeSecretTest` reçoit la partie de `app.js` : il n’existe aucun second moteur ni seconde partie pour répondre aux tests.
+- Validation commune dans `game.js`, avec priorité type → longueur → couleur après vérification du cycle de vie. Les tests de non-mutation ont été précisés : seul `lastError` est autorisé à changer après un refus de proposition ; un démarrage invalide ne change rien.
+- Décision de compatibilité : le mode courant conserve son démarrage aléatoire et sa révélation finale. L’URL `?test=1` active le mode du contrat, initialement `not-started`, et masque toute révélation indépendante du code, y compris après la fin.
+- Vérifications : **31 tests Node réussis, 0 échec**, dont les 1 679 616 paires de codes ; **19 vérifications navigateur réussies, 0 échec** sur les vrais scripts et l’interface locale. À 360 px, le scénario secret rouge–rouge–bleu–orange / proposition rouge–rouge–rouge–rouge affiche 2/0 et consomme un essai ; démarrage, couleur, validation et nouvelle partie activés avec Entrée, sans débordement horizontal.
+- Restent à vérifier : API sur GitHub Pages après publication et dans un contexte neuf, outil enseignant, essais pilotes sur deux architectures, autres navigateurs, lecteur d’écran et parcours clavier complet. Aucune publication ni modification des tags n’a été effectuée pour cette intégration.
+
 ## Vérifications et limites
+
+Pour la version avec API commune, lancer **`node --test game.test.js api/test-api.test.js`**. Les résultats du 2 décembre 2026 et les contrôles navigateur sont détaillés dans [api/README.md](api/README.md). Les résultats datés du 20 novembre ci-dessous décrivent les étapes antérieures du projet.
 
 Exécuter **node --test game.test.js** (Node.js 18 ou plus récent). Les tests couvrent les exemples, les 1 679 616 paires secret/proposition avec une formule indépendante, les entrées invalides (dont les tableaux creux), l’absence de mutation, les victoires aux essais 1 et 10, la défaite, le verrouillage, la réinitialisation et le tirage avec répétitions/rejet.
 

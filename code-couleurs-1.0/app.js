@@ -1,7 +1,8 @@
 'use strict';
 const {COLORS,createGame}=window.CodeCouleurs;
-const game=createGame(),$=id=>document.getElementById(id),initials=['R','B','V','J','O','Vi'];
-let draft=[null,null,null,null],selected=0,testMode=false;
+const apiEnabled=Boolean(window.location&&new URLSearchParams(window.location.search).get('test')==='1');
+const game=createGame({autoStart:!apiEnabled}),$=id=>document.getElementById(id),initials=['R','B','V','J','O','Vi'];
+let draft=[null,null,null,null],selected=0,testMode=apiEnabled;
 for(let i=0;i<4;i++){
  const label=document.createElement('label');label.textContent='Position '+(i+1);
  const select=document.createElement('select');select.setAttribute('aria-label','Code secret, position '+(i+1));
@@ -74,21 +75,34 @@ function render(){
   li.append(num,code,clues);$('history').append(li);
  }
  $('secret').replaceChildren();
- if(state.secret)state.secret.forEach(c=>$('secret').append(ball(c)));
+ const revealed=apiEnabled?null:state.secret;
+ if(revealed)revealed.forEach(c=>$('secret').append(ball(c)));
  else for(let i=0;i<4;i++){const hidden=ball(null,'hidden-ball');hidden.textContent='?';$('secret').append(hidden);}
- $('secret').setAttribute('aria-label',setup?'Code secret en préparation':state.secret?'Code secret : '+state.secret.join(', '):'Combinaison secrète cachée');
- $('secret-caption').textContent=setup?'Choisissez le code pour démarrer.':ended?'Le code secret est révélé.':'Bien gardé… pour le moment.';
+ $('secret').setAttribute('aria-label',setup?'Code secret en préparation':revealed?'Code secret : '+revealed.join(', '):'Combinaison secrète cachée');
+ $('secret-caption').textContent=setup?'Choisissez le code pour démarrer.':ended?(apiEnabled?'Partie terminée. Consultez vos indices.':'Le code secret est révélé.'):'Bien gardé… pour le moment.';
  $('submit').disabled=ended;$('clear').disabled=ended;for(const button of $('palette').children)button.disabled=ended;
 }
-$('submit').addEventListener('click',()=>{
- const result=game.submit(draft);$('message').classList.toggle('error',!result.ok);
+function showSubmission(result){
+ $('message').classList.toggle('error',!result.ok);
  if(!result.ok){$('message').textContent=result.error;return;}
  if(result.status==='won')$('message').textContent='Bravo ! Vous avez trouvé le code en '+result.attempts+' essai'+(result.attempts>1?'s.':'.');
- else if(result.status==='lost')$('message').textContent='Les dix essais sont écoulés. Le code secret est révélé. Retentez votre chance !';
+ else if(result.status==='lost')$('message').textContent=apiEnabled?'Les dix essais sont écoulés. Retentez votre chance !':'Les dix essais sont écoulés. Le code secret est révélé. Retentez votre chance !';
  else{$('message').textContent=result.history.at(-1).wellPlaced+' bien placée(s), '+result.history.at(-1).misplaced+' mal placée(s). À vous de continuer.';draft=[null,null,null,null];selected=0;}
  render();if(result.status!=='playing')$('restart').focus();
-});
+}
+$('submit').addEventListener('click',()=>showSubmission(game.submit(draft)));
 $('clear').addEventListener('click',()=>{draft=[null,null,null,null];selected=0;$('message').textContent='Proposition effacée. À vous de jouer.';$('message').classList.remove('error');render();});
 $('restart').addEventListener('click',()=>{if(testMode)prepareTest();else{game.reset();resetDraft('Nouveau code, nouvelle enquête. À vous de jouer !');}render();});
 $('rules-open').addEventListener('click',()=>$('rules').showModal());
-$('rules-close').addEventListener('click',()=>$('rules').close());render();
+$('rules-close').addEventListener('click',()=>$('rules').close());
+if(apiEnabled)prepareTest();
+render();
+// Exposé seulement après initialisation et premier rendu, sur la même instance game.
+if(apiEnabled)window.codeSecretTest=window.CodeSecretTestAdapter.createAPI(game,(kind,result)=>{
+ if(kind==='submit'){showSubmission(result);return;}
+ testMode=true;
+ for(const label of $('test-code').children)label.children[0].value='';
+ $('test-error').textContent='';
+ resetDraft('Nouvelle partie de test. Composez votre première proposition.');
+ render();
+});
