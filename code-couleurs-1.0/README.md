@@ -78,7 +78,14 @@ Les méthodes sont `getConfig()` et `getState()` (synchrones), `startGame(option
 - Validation commune dans `game.js`, avec priorité type → longueur → couleur après vérification du cycle de vie. Les tests de non-mutation ont été précisés : seul `lastError` est autorisé à changer après un refus de proposition ; un démarrage invalide ne change rien.
 - Décision de compatibilité : le mode courant conserve son démarrage aléatoire et sa révélation finale. L’URL `?test=1` active le mode du contrat, initialement `not-started`, et masque toute révélation indépendante du code, y compris après la fin.
 - Vérifications : **31 tests Node réussis, 0 échec**, dont les 1 679 616 paires de codes ; **19 vérifications navigateur réussies, 0 échec** sur les vrais scripts et l’interface locale. À 360 px, le scénario secret rouge–rouge–bleu–orange / proposition rouge–rouge–rouge–rouge affiche 2/0 et consomme un essai ; démarrage, couleur, validation et nouvelle partie activés avec Entrée, sans débordement horizontal.
-- Restent à vérifier : API sur GitHub Pages après publication et dans un contexte neuf, outil enseignant, essais pilotes sur deux architectures, autres navigateurs, lecteur d’écran et parcours clavier complet. Aucune publication ni modification des tags n’a été effectuée pour cette intégration.
+- À l’issue de l’intégration locale, restaient les contrôles publiés, caches, outil enseignant, deux architectures et accessibilité complète. La publication et les résultats complémentaires, effectués ensuite avec l’accord de l’utilisateur, sont consignés dans [api/VERIFICATIONS.md](api/VERIFICATIONS.md).
+
+### 2 décembre 2026 — Publication et vérifications complémentaires
+
+- API publiée dans le commit `223383a2c4a108130ee070feef9cf186f4433ec7` ; déploiement GitHub Pages réussi. Le tag `jalon-1` reste sur le commit précédent `5a95b30957480ad9d9d365826e07a3c511550597`, sans déplacement demandé pour cette publication.
+- **19 vérifications réussies sur GitHub Pages**, sans échec. Les cinq fichiers exécutés répondent HTTP 200 et correspondent exactement aux fichiers locaux publiés.
+- Cache : lectures HTTP sans cache et rechargement vérifiés ; contexte de navigateur entièrement vierge non obtenu. Outil enseignant et environnements des deux architectures non fournis, donc non testés.
+- Accessibilité partielle : parcours Tab, sélection et validation au clavier, fermeture des règles par Échap et retour du focus vérifiés. Défauts relevés : contraste des lettres sur rouge, bleu et violet ; nom accessible du dialogue des règles ; débordement interne des indices à 320 px. L’accessibilité complète n’est pas validée et ces défauts restent à corriger. Voir [les preuves et limites détaillées](api/VERIFICATIONS.md).
 
 ## Vérifications et limites
 
