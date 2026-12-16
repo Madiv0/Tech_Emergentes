@@ -2,188 +2,143 @@
 
 Version actuelle : **1.0**, créée le 20 novembre 2026.
 
-Jeu de déduction en français inspiré du jeu de société Mastermind. L’ordinateur est le **CODEUR** : il crée une combinaison secrète. Le joueur est le **DÉCODEUR** : il cherche à la trouver en un minimum de propositions.
+Jeu de déduction en français inspiré de Mastermind. L’ordinateur est le **CODEUR** : il crée une combinaison secrète. Le joueur est le **DÉCODEUR** : il cherche à la trouver en un minimum de propositions.
 
 ## Jouer
 
-Ouvrir **index.html** dans un navigateur moderne. Aucun téléchargement de dépendance, compilation, serveur ou accès Internet nécessaire. Sélectionner un emplacement, puis une couleur ; cliquer sur un emplacement rempli pour le modifier. Valider la proposition et consulter les indices. Le bouton « Les règles » explique également les règles et les deux exemples.
+Ouvrir **index.html** dans un navigateur moderne, sans installation, compilation, serveur ni accès Internet. Sélectionner un emplacement puis une couleur ; cliquer sur un emplacement rempli pour le modifier. Valider et consulter les indices. Le bouton « Les règles » rappelle les règles et les exemples ci-dessous.
 
-## Mode test manuel
+## Règles de cette version
 
-Le bouton à bascule **Test OFF / Test ON**, en haut de l’interface, est grisé et sur **OFF** à chaque ouverture ou rechargement. En position **ON**, il devient vert et la mention **(test)** apparaît à côté de code-couleurs-1.0 ainsi que dans le titre de l’onglet.
-
-1. Cliquer sur **Test OFF** pour passer sur ON. La partie précédente est remise à zéro et les commandes de proposition attendent la préparation du test.
-2. Choisir les quatre couleurs du code secret, de gauche à droite, dans les listes « Position 1 » à « Position 4 ». Les répétitions sont permises.
-3. Cliquer sur **Démarrer le test**. Un code incomplet ou invalide est refusé avec une explication, sans consommer d’essai. Un code valide lance la partie, ferme le panneau de préparation et efface ses champs ; le code reste caché pendant le jeu.
-4. Jouer normalement : mêmes couleurs, dix essais, mêmes indices, victoire, défaite, historique et verrouillage. Seule l’origine du code secret change : il est choisi par le testeur au lieu d’être tiré par l’ordinateur.
-5. **Nouvelle partie** en mode test permet de choisir un nouveau code et de démarrer un autre test. Repasser sur **OFF** remet à zéro la partie et lance le mode jeu avec un code aléatoire. Le mode n’est pas mémorisé au rechargement.
-
-## Règles de cette version (mode jeu)
-
-1. La palette commune est exactement, dans cet ordre : rouge, bleu, vert, jaune, orange, violet. Au début, quatre couleurs sont tirées au hasard avec répétitions possibles ; ce code ordonné reste fixe et caché pendant la partie.
+1. La palette commune est exactement, dans cet ordre : rouge, bleu, vert, jaune, orange, violet. Ces noms en minuscules sont aussi les identifiants de l’API. En mode jeu, quatre couleurs sont tirées au hasard avec répétitions possibles ; ce code ordonné reste fixe et caché pendant la partie.
 2. Le joueur dispose de dix essais. Chaque proposition contient quatre couleurs de gauche à droite et reste modifiable avant validation.
 3. Une proposition incomplète ou contenant une couleur non autorisée est refusée avec une explication, sans consommer d’essai ni modifier l’historique.
 4. Chaque proposition valide consomme un essai. Les propositions et indices restent consultables jusqu’à la nouvelle partie.
 5. On compte d’abord les couleurs bien placées, puis les couleurs présentes mais mal placées parmi les occurrences restantes. Chaque occurrence compte au maximum une fois. Les indices donnent deux nombres, sans désigner les positions.
 6. Quatre couleurs bien placées donnent la victoire, y compris au dixième essai. Dix propositions sans victoire donnent la défaite. Toute proposition après la fin est refusée. « Nouvelle partie » tire un code et remet à zéro essais, historique et indices. Un nouveau tirage peut produire le même code.
 
-Exemple 1 : secret rouge – bleu – vert – jaune ; proposition rouge – vert – bleu – orange : **1 bien placée et 2 mal placées**.
+**Exemple 1** : secret rouge – bleu – vert – jaune ; proposition rouge – vert – bleu – orange : **1 bien placée et 2 mal placées**.
 
-Exemple 2 : secret rouge – rouge – bleu – vert ; proposition rouge – rouge – rouge – rouge : **2 bien placées et 0 mal placée**. Les deux rouges supplémentaires ne comptent pas.
+**Exemple 2** : secret rouge – rouge – bleu – vert ; proposition rouge – rouge – rouge – rouge : **2 bien placées et 0 mal placée**. Les deux rouges supplémentaires ne comptent pas.
 
-## Source et organisation
+## Mode test manuel
 
-Source des règles : cahier des charges fourni par l’utilisateur dans la conversation Codex du 20 novembre 2026, y compris les deux exemples. Mastermind est la référence d’inspiration ; aucune règle additionnelle du jeu commercial n’est appliquée. Code et interface réalisés avec Codex, sans ressources graphiques ni bibliothèques tierces.
+À l’ouverture ou au rechargement normal, la bascule en haut de l’interface est **Test OFF**, grise. Un clic la passe sur **ON**, verte, et ajoute **(test)** au nom du jeu et au titre de l’onglet. L’ouverture spéciale avec `?test=1` est décrite dans la section API.
 
-Source de l’API commune : PDF fourni « API commune de test — Code secret en couleurs », contrat 0.2, édition Google 1.5, mise à jour du 28 octobre 2026, examiné le 2 décembre 2026.
+1. Passer sur ON remet la partie à zéro. Choisir le secret dans les quatre listes « Position 1 » à « Position 4 », puis cliquer sur **Démarrer le test**.
+2. Un code incomplet ou invalide est refusé avec une explication, sans consommer d’essai. Après validation, le panneau se ferme et ses champs sont effacés ; le secret reste caché pendant le jeu.
+3. La partie suit les règles ci-dessus : seule l’origine du code change. **Nouvelle partie** revient au choix du secret ; repasser sur OFF lance une partie aléatoire. Le mode n’est pas mémorisé au rechargement.
 
-- index.html : structure et règles.
-- styles.css : présentation responsive, couleurs, focus.
-- game.js : moteur indépendant, tirage et API locale.
-- app.js : interactions et affichage.
-- game.test.js : tests du moteur et parcours du mode test avec une interface simulée sous Node.js.
-- api/ : API commune 0.2, tests du contrat, page de vérification navigateur et serveur statique local facultatif ; voir [api/README.md](api/README.md).
-- AGENTS.md : conventions réutilisables.
+## Sources et organisation
+
+- **Règles** : cahier des charges fourni par l’utilisateur le 20 novembre 2026, avec les deux exemples. Mastermind sert d’inspiration ; aucune règle additionnelle du jeu commercial n’est appliquée. Code et interface réalisés avec Codex, sans ressources graphiques ni bibliothèques tierces.
+- **API** : PDF fourni « API commune de test — Code secret en couleurs », contrat 0.2, édition Google 1.5, mis à jour le 28 octobre 2026 et examiné le 2 décembre 2026.
+
+| Fichier ou dossier | Rôle |
+| --- | --- |
+| `index.html` / `styles.css` | Structure, règles et présentation responsive. |
+| `game.js` / `app.js` | Moteur et API locale / interactions et affichage. |
+| `game.test.js` | Tests du moteur et interface simulée sous Node.js. |
+| `api/` | Adaptateur commun, tests du contrat et serveur statique local facultatif ; voir [sa documentation](api/README.md). |
+| `tests/interface/` / `reports/interface/` | Tests Playwright et rapports avec preuves. |
+| `AGENTS.md` | Conventions réutilisables du projet. |
 
 ## API JavaScript du moteur et API commune 0.2
 
-Il n’y a pas de serveur applicatif ni d’API HTTP métier. Dans le navigateur, window.CodeCouleurs expose COLORS, SECRET_LENGTH, MAX_ATTEMPTS, validateCode(code), score(secret, guess) et createGame(). Les six identifiants sont exactement rouge, bleu, vert, jaune, orange, violet en minuscules et dans cet ordre.
+Aucun serveur applicatif ni API HTTP métier n’est nécessaire. `window.CodeCouleurs` expose `COLORS`, `SECRET_LENGTH`, `MAX_ATTEMPTS`, `validateCode`, `score` et `createGame` ; sous CommonJS : `require('./game.js')`.
 
-createGame() renvoie submit(tableauDeQuatreCouleurs), snapshot(), reset(codeOptionnel) et prepareTest(). reset() conserve le tirage aléatoire normal ; reset(code) valide et copie le code choisi avant toute mutation, ou lève TypeError si ce code est invalide. prepareTest() vide la partie et passe au statut setup, sans tirer de code ni autoriser de proposition. Un état contient status (setup, playing, won, lost), attempts, remaining, history et secret. Chaque entrée d’historique contient guess, wellPlaced et misplaced. submit ajoute ok et, en cas de refus, error. secret vaut null pendant la préparation et en cours de jeu, puis contient le code à la fin. Les instantanés sont des copies ; le secret est conservé dans une fermeture JavaScript. score lève TypeError si un code est invalide. En CommonJS, importer le moteur avec require('./game.js').
+Le moteur renvoie `submit(guess)`, `snapshot()`, `reset(codeOptionnel)` et `prepareTest()`. `reset()` tire un code ; `reset(code)` le valide et le copie avant toute mutation, ou lève `TypeError`. `prepareTest()` passe à `setup`, sans code ni proposition possible ; `createGame({autoStart: false})` permet également une préparation sans tirage. `score` refuse les codes invalides avec `TypeError`.
 
-Le moteur conserve également `lastError` avec un code normalisé et un message. Un refus de proposition peut uniquement modifier cette dernière erreur. `createGame({autoStart: false})` prépare une partie sans code tiré ; `validateCode` permet à l’adaptateur de réutiliser la validation du moteur.
+Les instantanés sont des copies : `status` (`setup`, `playing`, `won`, `lost`), `attempts`, `remaining`, `history` (entrées `guess`, `wellPlaced`, `misplaced`), `secret` et `lastError`. Le secret est conservé dans une fermeture JavaScript et vaut `null` dans l’état avant la fin. `submit` ajoute `ok` et, en cas de refus, `error` ; seul `lastError` peut alors changer.
 
-L’API commune demandée par le contrat 0.2 est distincte de cet accès interne au moteur : ouvrir le jeu avec **`?test=1`** expose **`window.codeSecretTest`** (`version: "0.2"`) après le premier rendu, sur **la même instance de partie que l’interface**. Sans ce paramètre, cet objet est absent. En mode API, le jeu est initialement `not-started`, la bascule est ON et le titre est marqué (test). Aucun secret n’est mémorisé d’un précédent chargement.
+L’API commune est exposée **uniquement avec `?test=1`**, après le premier rendu : **`window.codeSecretTest`**, version **0.2**, utilise **la même instance de partie que l’interface**. Elle démarre à `not-started`, bascule ON et titre marqué (test), sans secret conservé d’un chargement précédent.
 
-Les méthodes sont `getConfig()` et `getState()` (synchrones), `startGame(options?)` et `submitGuess(guess)` (promesses). `startGame({secret: [...]})` impose un code, tandis que `startGame()`, `startGame(undefined)` et `startGame({})` tirent un code aléatoire. Les états contiennent `status`, `attempts`, `history: [{guess, result}]`, `lastGuess`, `lastResult` et `lastError`, sans champ `secret` ou `solution`. Pour respecter le contrat, la révélation finale indépendante du code est masquée en mode API ; hors de ce mode, le fonctionnement existant est conservé. Voir [l’utilisation, les erreurs et les commandes de vérification](api/README.md).
+- `getConfig()` et `getState()` sont synchrones ; `startGame(options?)` et `submitGuess(guess)` renvoient des promesses.
+- `startGame({secret: [...]})` impose un code ; sans options, avec `undefined` ou `{}`, il est aléatoire.
+- L’état contient `status`, `attempts`, `history: [{guess, result}]`, `lastGuess`, `lastResult` et `lastError`, sans `secret` ni `solution`. Toute révélation finale indépendante est masquée dans ce mode.
+- Priorité de validation : cycle de vie → type (tableau dense de chaînes) → longueur → couleur. Un démarrage invalide ne change rien.
+
+Voir [api/README.md](api/README.md) pour l’utilisation et les erreurs du contrat.
 
 ## Historique des choix et modifications avec Codex
 
-### 1.0 — 20 novembre 2026
+- **20 novembre 2026 — Création et mode test manuel.** Séparation du moteur et de l’interface pour vérifier les règles indépendamment ; tirage Web Crypto avec rejet du biais de modulo ; plateau de dix lignes, lettres et libellés accessibles, annonces de statut et présentation mobile avec saisie avant l’historique. Le mode test a ensuite été ajouté à la demande de l’utilisateur, sans changement de version.
+- **2 décembre — API commune.** L’objet contractuel, l’activation par URL, les promesses et les erreurs normalisées ont été ajoutés au moteur existant. **Décision prise avec Codex** : réserver le comportement contractuel à `?test=1` pour conserver le démarrage aléatoire et la révélation finale du mode normal. L’adaptateur est chargé avant l’interface et partage sa partie ; les tests de refus distinguent désormais `lastError` de l’état de jeu.
+- **2 décembre — Publication.** API publiée au commit `223383a2c4a108130ee070feef9cf186f4433ec7`, déploiement Pages réussi. Les contrôles ont ensuite révélé trois défauts d’accessibilité, corrigés comme indiqué ci-dessous. Leur publication sur `main` a été demandée le même jour, sans déplacement du tag.
+- **9 décembre — Tests d’interface.** Campagne Playwright locale sur des parties complètes, sans modification ni publication du jeu ; résultats dans la section Vérifications.
+- **16 décembre — Synthèse locale du README.** Regroupement des explications, résultats et limites pour réduire les répétitions ; aucun autre fichier modifié ni publication effectuée.
 
-- Création depuis un dossier vide d’une application statique en français, ouvrable directement, sans dépendances.
-- Séparation du moteur et de l’interface pour vérifier les règles indépendamment.
-- Tirage indépendant par Web Crypto avec rejet du biais de modulo ; répétitions autorisées.
-- Décompte des occurrences restantes, priorité à la victoire au dixième essai, verrouillage après la fin.
-- Plateau de dix lignes, sélection modifiable, validation explicite, indices numériques, révélation finale et remise à zéro.
-- Lettres sur les couleurs, libellés accessibles, commandes clavier natives et annonces de statut.
-- Mise en page adaptée aux petits écrans ; le panneau de saisie précède l’historique sur mobile.
-- Ajout des tests exhaustifs de toutes les paires de codes et des transitions de partie.
-- Ajout à la demande de l’utilisateur du mode test manuel ON/OFF : code choisi et validé par le testeur, titre marqué (test), règles de partie inchangées. Version conservée à 1.0.
+### Corrections expliquées et preuves avant/après
 
-### 2 décembre 2026 — Intégration du contrat API 0.2
+| Difficulté ou défaut initial | Correction et preuve après intervention |
+| --- | --- |
+| Création initiale sous Windows : commande trop longue, erreur « The filename or extension is too long. (os error 206) ». | Création fractionnée en commandes courtes : les sept fichiers initiaux ont été créés et les premiers tests ont réussi (voir les résultats du 20 novembre). Consigne ajoutée dans AGENTS.md. Cette correction concerne la procédure, pas les règles du jeu. |
+| Contraste des lettres sur rouge, bleu et violet : **3,936:1 / 4,467:1 / 4,012:1**. | Pastilles assombries : **5,157:1 / 5,463:1 / 5,362:1**, au-dessus du seuil de 4,5:1 pour ces lettres. |
+| Dialogue des règles sans nom accessible explicite. | `aria-labelledby="rules-title"` : nom « Les règles du jeu » reconnu ; Échap ferme le dialogue et le focus revient au bouton. |
+| Indices dépassant leur carte à 320 px. | Colonne flexible, espacements et pastilles réduits : à 320 et 360 px, les indices restent 21 px à l’intérieur de la carte, sans débordement horizontal global. |
 
-- Existant constaté : moteur partagé, palette exacte, répétitions, dix essais, test manuel et huit tests réussis. Manquaient l’objet commun, l’activation par URL, le format d’état, les promesses et les erreurs normalisées.
-- Ajout de `api/` et chargement de l’adaptateur avant l’interface. `window.codeSecretTest` reçoit la partie de `app.js` : il n’existe aucun second moteur ni seconde partie pour répondre aux tests.
-- Validation commune dans `game.js`, avec priorité type → longueur → couleur après vérification du cycle de vie. Les tests de non-mutation ont été précisés : seul `lastError` est autorisé à changer après un refus de proposition ; un démarrage invalide ne change rien.
-- Décision de compatibilité : le mode courant conserve son démarrage aléatoire et sa révélation finale. L’URL `?test=1` active le mode du contrat, initialement `not-started`, et masque toute révélation indépendante du code, y compris après la fin.
-- Vérifications : **31 tests Node réussis, 0 échec**, dont les 1 679 616 paires de codes ; **19 vérifications navigateur réussies, 0 échec** sur les vrais scripts et l’interface locale. À 360 px, le scénario secret rouge–rouge–bleu–orange / proposition rouge–rouge–rouge–rouge affiche 2/0 et consomme un essai ; démarrage, couleur, validation et nouvelle partie activés avec Entrée, sans débordement horizontal.
-- À l’issue de l’intégration locale, restaient les contrôles publiés, caches, outil enseignant, deux architectures et accessibilité complète. La publication et les résultats complémentaires, effectués ensuite avec l’accord de l’utilisateur, sont consignés dans [api/VERIFICATIONS.md](api/VERIFICATIONS.md).
+Après les trois corrections visuelles : **31 tests Node et 19 vérifications navigateur réussis** ; scénario de couleurs répétées à 2/0 et nouvelle partie au clavier confirmés. Moteur et API inchangés. [Preuves détaillées](api/VERIFICATIONS.md#corrections-locales-vérifiées--2-décembre-2026).
 
-### 2 décembre 2026 — Publication et vérifications complémentaires
+## Vérifications
 
-- API publiée dans le commit `223383a2c4a108130ee070feef9cf186f4433ec7` ; déploiement GitHub Pages réussi. Le tag `jalon-1` reste sur le commit précédent `5a95b30957480ad9d9d365826e07a3c511550597`, sans déplacement demandé pour cette publication.
-- **19 vérifications réussies sur GitHub Pages**, sans échec. Les cinq fichiers exécutés répondent HTTP 200 et correspondent exactement aux fichiers locaux publiés.
-- Cache : lectures HTTP sans cache et rechargement vérifiés ; contexte de navigateur entièrement vierge non obtenu. Outil enseignant et environnements des deux architectures non fournis, donc non testés.
-- Accessibilité partielle : parcours Tab, sélection et validation au clavier, fermeture des règles par Échap et retour du focus vérifiés. Défauts relevés : contraste des lettres sur rouge, bleu et violet ; nom accessible du dialogue des règles ; débordement interne des indices à 320 px. L’accessibilité complète n’est pas validée et ces défauts restent à corriger. Voir [les preuves et limites détaillées](api/VERIFICATIONS.md).
+Le jeu d’un autre étudiant a été testé pour comparer les interfaces et les fonctionnalités.
 
-### 2 décembre 2026 — Correction locale des trois défauts relevés
+### Reproduire les contrôles
 
-- Pastilles rouge, bleue et violette assombries en conservant les lettres blanches : contrastes mesurés dans le navigateur de **5,157:1**, **5,463:1** et **5,362:1**, contre 3,936:1, 4,467:1 et 4,012:1 avant correction. Ils dépassent le seuil de 4,5:1 pour ces lettres.
-- Dialogue des règles relié à son titre avec `aria-labelledby="rules-title"`. Son nom accessible « Les règles du jeu » est reconnu ; Échap ferme toujours le dialogue et rend le focus au bouton d’ouverture.
-- Grille de l’historique adaptée jusqu’à 360 px : colonne centrale flexible, espacements et pastilles réduits. À 320 px et 360 px, le bord droit des indices se situe désormais 21 px à l’intérieur de la carte ; aucun débordement horizontal global constaté.
-- Vérifications locales : **31 tests Node et 19 vérifications navigateur réussis**, scénario rouge–rouge–bleu–orange / quatre rouges toujours à 2/0, validation et nouvelle partie au clavier vérifiées. Le moteur et l’API ne sont pas modifiés. Voir [les preuves avant/après](api/VERIFICATIONS.md#corrections-locales-vérifiées--2-décembre-2026).
-- Ces corrections ont d’abord été validées uniquement en local. Leur publication sur `main` a ensuite été demandée par l’utilisateur le 2 décembre 2026, sans déplacement du tag `jalon-1`. Elles ne constituent pas une validation complète de l’accessibilité avec lecteur d’écran ou sur tous les environnements.
+- **Moteur et contrat** : `node --test game.test.js api/test-api.test.js` (Node.js 18 ou plus récent). Couverture : exemples, 1 679 616 paires de codes avec formule indépendante, entrées invalides dont tableaux creux, mutations, fins de partie, réinitialisation et tirage.
+- **Navigateur** : `node api/serve.js`, puis ouvrir le lien affiché vers `api/browser-tests.html` et lancer les vérifications. Ce serveur est uniquement statique et local.
+- **Interface headless** : `node tests/interface/headless.cjs --date 2026-12-09`. Playwright doit être accessible à Node ; Microsoft Edge installé est utilisé par défaut (`UI_BROWSER_CHANNEL` permet de changer de canal). Cette dépendance concerne uniquement les tests.
+- **Contrôle manuel** : vérifier les comportements de la section Mode test, y compris au clavier (Tab, Entrée, Espace). Refuser un secret ou une proposition incomplets sans essai consommé ; modifier et effacer une proposition ; reproduire les deux exemples ; contrôler historique, règles, fermeture par Échap et retour du focus. Avec le secret de l’exemple 1, proposer neuf fois quatre oranges puis le code exact (victoire au dixième), puis recommencer avec dix propositions orange (défaite). Vérifier verrouillage, nouvelle partie et bascule OFF, sur ordinateur et à 320/360 px. La révélation finale s’applique hors mode API.
 
-## Vérifications et limites
+### Résultats enregistrés
 
-Pour la version avec API commune, lancer **`node --test game.test.js api/test-api.test.js`**. Les résultats du 2 décembre 2026 et les contrôles navigateur sont détaillés dans [api/README.md](api/README.md). Les résultats datés du 20 novembre ci-dessous décrivent les étapes antérieures du projet.
+Ces résultats sont datés ; la synthèse du README n’a pas entraîné de nouvelle exécution des tests.
 
-Exécuter **node --test game.test.js** (Node.js 18 ou plus récent). Les tests couvrent les exemples, les 1 679 616 paires secret/proposition avec une formule indépendante, les entrées invalides (dont les tableaux creux), l’absence de mutation, les victoires aux essais 1 et 10, la défaite, le verrouillage, la réinitialisation et le tirage avec répétitions/rejet.
+| Date et étape | Résultat et portée |
+| --- | --- |
+| 20 novembre — jeu initial | **6 tests réussis, 0 échec**, dont toutes les paires de codes ; syntaxe et `git diff --check` sans erreur. DOM simulé : initialisation, saisie, refus, historique, fins de partie et règles vérifiés. |
+| 20 novembre — ajout du mode test | **8 tests réussis, 0 échec** : parcours OFF → préparation → démarrage → victoire/défaite → nouvelle partie → OFF, sans tirage pendant la préparation ; syntaxe vérifiée. À cette date, le navigateur intégré refusait `file://` : aucun rendu ni clavier natif validé par ces simulations. |
+| 2 décembre — intégration API locale | **31 tests Node et 19 vérifications navigateur réussis, 0 échec** ; à 360 px, scénario de couleurs répétées à 2/0, commandes activées avec Entrée et absence de débordement horizontal global. |
+| 2 décembre — GitHub Pages | **19 vérifications réussies, 0 échec** ; cinq fichiers exécutés identiques aux fichiers locaux publiés, HTTP 200. Lectures HTTP sans cache et rechargement contrôlés. [Détail des preuves](api/VERIFICATIONS.md). |
+| 9 décembre — parties complètes headless | **12 scénarios réussis, 0 échec ; 120 propositions valides, 2 264 assertions ; 31 tests Node complémentaires réussis**. Paramètres et méthode ci-dessous. |
 
-Contrôle manuel : ouvrir index.html ; valider une proposition vide et vérifier que le compteur reste à zéro ; composer quatre couleurs, en modifier une, valider et vérifier que l’historique et le compteur avancent une fois ; poursuivre jusqu’à la fin et vérifier le code révélé et les commandes désactivées ; relancer et vérifier la remise à zéro. Tester aussi « Effacer », les règles et leur fermeture avec Échap, la navigation Tab/Entrée/Espace et une fenêtre étroite (360 px).
+### Parties complètes avec Playwright — 9 décembre 2026
 
-Contrôles manuels du mode test :
+Microsoft Edge **158.0.4370.61**, Playwright **1.62.1**, `headless: true`, contexte neuf par scénario. Les cinq fichiers exécutés correspondaient au commit `5bfe00b6a21c5bf7c76f24fce2d73d0fbb6ade3f` et sont restés inchangés pendant les tests.
 
-- Vérifier OFF gris et absence de (test) au chargement ; passer sur ON et vérifier le vert, le déplacement du curseur de bascule et le titre marqué (test). Vérifier aussi la bascule avec Tab puis Espace/Entrée.
-- Cliquer sur « Démarrer le test » avec un code incomplet : message et compteur à zéro. Compléter puis modifier une couleur avant de démarrer.
-- Reproduire l’exemple 1 avec le secret rouge – bleu – vert – jaune et la proposition rouge – vert – bleu – orange : 1 bien placée et 2 mal placées.
-- Relancer en mode test et reproduire l’exemple 2 avec le secret rouge – rouge – bleu – vert et la proposition rouge – rouge – rouge – rouge : 2 bien placées et 0 mal placée.
-- Avec le secret rouge – bleu – vert – jaune, proposer neuf fois orange – orange – orange – orange, puis le code exact : victoire au dixième essai. Refaire avec dix propositions orange : défaite et code révélé. Vérifier le blocage après chaque fin.
-- Vérifier que « Nouvelle partie » redemande un code en mode test, que OFF relance une partie aléatoire et que recharger revient sur OFF. Contrôler également le formulaire et la bascule à 360 px.
+- **Paramètres** : ordinateur 1366 × 900 et téléphone émulé 360 × 800, à la souris et au clavier ; tactile supplémentaire à 360 × 800 et 320 × 800. Pour chaque configuration : victoire et défaite au dixième essai.
+- **Méthode** : préparation par l’interface, refus des saisies vides/incomplètes, modification et effacement, contrôle des indices et de l’historique après chaque essai, verrouillage final et nouvelle partie. Événements souris, clavier ou tactiles, sans appel à l’API ; menus du secret préparés avec `selectOption` en souris/tactile, avec Tab et flèches au clavier. Aucune erreur JavaScript ni ressource nécessaire en échec.
+- **Preuves** : [rapport HTML autonome](reports/interface/2026-12-09/rapport.html), [journal JSON](reports/interface/2026-12-09/resultats.json) et traces dans `reports/interface/2026-12-09/preuves/`.
+- **Amélioration à évaluer** : raccourcis ou navigation par flèches. Le pilote enregistre 374 à 391 touches Tab par partie, selon sa stratégie et ses contrôles annexes ; ce chiffre ne représente pas un minimum imposé au joueur.
 
-Limites connues : état uniquement en mémoire (recharger commence une nouvelle partie), aucun compte ni sauvegarde. Le secret n’est pas affiché pendant la partie mais les outils de développement peuvent inspecter le programme local : ce n’est pas un système antitriche. Le hasard ne promet ni difficulté optimale ni code différent à chaque tirage. Les tests du moteur ne remplacent pas les contrôles visuels, clavier et lecteur d’écran. Compatibilité visée : navigateurs modernes prenant en charge Web Crypto, dialog et les scripts classiques ; navigateurs anciens non pris en charge.
+### Preuve de test — couleurs répétées
 
-### Résultats obtenus le 20 novembre 2026
+- **Version testée** : code-couleurs-1.0, commit `e0db0df1dd8c5d2cd2912a3ffa59bb7941efedf1`, associé au jalon lors de ce test (fichiers du jeu vérifiés identiques).
+- **Départ** : nouvelle partie, secret Rouge – Rouge – Bleu – Orange ; proposition Rouge – Rouge – Rouge – Rouge.
+- **Attendu** : 2 bien placées, 0 mal placée ; les rouges supplémentaires ne comptent pas.
+- **Obtenu** : conforme ; 1 essai utilisé, 9 restants, partie en cours.
+- **Limite** : cette preuve initiale porte sur une interface simulée sous Node.js, sans validation du rendu natif.
 
-- node --test game.test.js : **6 tests réussis, 0 échec**, dont les 1 679 616 paires de codes.
-- node --check app.js et git diff --check : aucune erreur signalée.
-- Contrôle ponctuel sous Node avec un DOM minimal simulé : identifiants HTML uniques et présents, initialisation, refus d’une proposition vide, victoire, défaite au dixième essai, verrouillage, modification d’un emplacement, effacement, nouvelle partie et ouverture/fermeture des règles réussis. Cette simulation ne vérifie ni le rendu ni le comportement natif du navigateur.
-- Contrôle visuel non réalisé : la politique de sécurité du navigateur intégré a refusé l’ouverture du protocole file://. Le rendu sur ordinateur/mobile, le clavier natif et le lecteur d’écran restent à contrôler manuellement avec la procédure ci-dessus.
+## Limites et questions ouvertes
 
-### Vérification après ajout du mode test — 20 novembre 2026
+État en mémoire, sans compte ni sauvegarde. Le programme local reste inspectable avec les outils de développement : aucune protection antitriche. Le hasard ne garantit pas une difficulté optimale. Compatibilité visée : navigateurs modernes avec Web Crypto, `dialog` et scripts classiques.
 
-- node --test game.test.js : **8 tests réussis, 0 échec**, incluant le moteur à code choisi et le parcours d’interface simulé OFF → préparation → démarrage → indices → victoire/défaite → nouvelle partie → OFF. Le tirage aléatoire n’est pas utilisé pendant la préparation ou le démarrage d’un test.
-- Syntaxe de app.js et game.js vérifiée avec node --check. Le contrôle visuel dans un navigateur reste à effectuer manuellement, selon la limite d’ouverture locale signalée ci-dessus.
+Les tests automatisés ne valident pas à eux seuls toute l’accessibilité. La campagne headless utilise un seul moteur de navigateur et un téléphone/tactile émulé, sans appareil physique ni clavier virtuel. Ses contextes neufs locaux ne valident pas les caches de GitHub Pages.
 
-## Contexte pour reprendre le projet
-
-Mémo de reprise enregistré le 20 novembre 2026 à la demande de l’utilisateur. Cette section synthétise la conversation ; les demandes détaillées, règles, choix, commandes et limites sont conservés dans les sections précédentes.
-
-### Demandes et périmètre à respecter
-
-- Créer un jeu inspiré de Mastermind, affichable et jouable dans un navigateur, nommé exactement **code-couleurs-1.0**. La version reste **1.0** ; aucun changement de version n’a été demandé.
-- L’ordinateur joue le codeur, le joueur le décodeur. Appliquer strictement les six règles et les deux exemples du présent README, sans ajouter de variantes.
-- Fournir et maintenir README.md (version, présentation, règles, source, historique des choix et modifications avec Codex, vérifications et limites) et un AGENTS.md court et exact (organisation, commandes, contraintes, vérification), enrichi seulement d’enseignements réels.
-- Puis ajouter uniquement la possibilité de tests manuels depuis l’interface : interrupteur ON/OFF en haut, OFF gris et discret par défaut, ON vert reconnaissable à sa forme et sa couleur, mention (test) à côté du nom. Le testeur choisit et valide le code secret avec « Démarrer le test » ; le reste de la partie fonctionne exactement comme en mode jeu.
-- Consigne explicite de l’utilisateur : **« ne modifie rien d’autre à moins que je te le demande »**. Conserver un périmètre limité aux changements demandés, à leur vérification et à leur documentation ; ne pas entreprendre de refonte ou d’ajout de fonctionnalités spontanés.
-- Dernière demande : conserver le contexte de toute cette conversation pour pouvoir continuer le projet une autre fois. Ce mémo et les instructions de reprise dans AGENTS.md répondent à cette demande sans changer le jeu.
-
-### État au moment de la pause
-
-Le jeu initial et le mode test manuel sont implémentés. L’application est locale, statique, sans dépendance ni serveur requis. Ouvrir index.html pour jouer. En mode test, le code choisi est effacé des champs au démarrage et reste caché pendant la partie. « Nouvelle partie » revient à la préparation d’un test ; OFF relance une partie avec un code aléatoire. Changer de mode remet la partie à zéro. Le rechargement revient au mode OFF.
-
-La dernière exécution de node --test game.test.js a donné **8 tests réussis, 0 échec**, dont toutes les paires de codes et les nouveaux parcours de test sur interface simulée. La syntaxe JavaScript a été contrôlée. Aucune vérification visuelle réelle n’a pu être terminée : le navigateur intégré a refusé file:// pour des raisons de politique de sécurité. Ne pas présenter la simulation DOM comme une validation du rendu, du clavier natif ou du lecteur d’écran. Les scénarios manuels à exécuter sont décrits ci-dessus. Aucun retour de l’utilisateur sur ses propres essais n’a encore été reçu.
-
-Au relevé Git de cette session, les sept fichiers du projet sont non suivis ; aucun commit ni déploiement n’a été effectué. Ne pas supposer qu’une sauvegarde distante existe.
-
-### Prochaine reprise
-
-Lire AGENTS.md puis ce README, vérifier l’état réel des fichiers et du dépôt, puis suivre la prochaine demande de l’utilisateur. Les vérifications manuelles restent identifiées, sans autoriser d’autres modifications. Pour rappeler le contexte dans une nouvelle conversation, l’utilisateur peut demander : « Reprends le projet code-couleurs-1.0 et lis AGENTS.md ainsi que le contexte de reprise du README. »
+- La version publiée reste-t-elle correcte sur ordinateur et à 360 px dans un contexte entièrement neuf, caches Pages compris ? Ce contrôle publié complet reste à faire.
+- L’outil enseignant et les deux architectures du contrat donnent-ils les mêmes résultats ? Leurs environnements n’ont pas été fournis.
+- Toutes les commandes restent-elles utilisables au clavier sur les autres navigateurs et appareils ? Les parcours testés ne couvrent pas tous les environnements.
+- Les lettres et libellés suffisent-ils pour distinguer les couleurs sans leur apparence ? Les contrastes corrigés ne constituent pas une validation complète auprès des utilisateurs.
+- Les indices annoncés par un lecteur d’écran sont-ils compréhensibles ? L’accessibilité complète reste à vérifier.
 
 ## Jalon Git — jalon-1
 
-Le tag Git **jalon-1** repère la version **code-couleurs-1.0** avec son mode test manuel, publiée dans le dossier `code-couleurs-1.0` du dépôt [Madiv0/Tech_Emergentes](https://github.com/Madiv0/Tech_Emergentes).
+Dépôt : [Madiv0/Tech_Emergentes](https://github.com/Madiv0/Tech_Emergentes), dossier `code-couleurs-1.0`. Le premier commit du jeu est celui de la preuve ci-dessus. Après déplacement du tag, le relevé du 2 décembre situe **jalon-1** sur `5a95b30957480ad9d9d365826e07a3c511550597`, avant l’API et les corrections visuelles.
 
-- Commit repéré : `e0db0df1dd8c5d2cd2912a3ffa59bb7941efedf1` — « Ajout de code-couleurs-1.0 avec mode test manuel ».
-- [Consulter cette version figée](https://github.com/Madiv0/Tech_Emergentes/tree/jalon-1/code-couleurs-1.0).
-- Dans un clone du dépôt, récupérer les tags avec `git fetch origin --tags`, puis vérifier la cible avec `git rev-parse jalon-1` ou consulter le commit avec `git show --no-patch jalon-1`.
+[Consulter le jalon](https://github.com/Madiv0/Tech_Emergentes/tree/jalon-1/code-couleurs-1.0). Dans un clone : `git fetch origin --tags`, puis `git rev-parse jalon-1` ou `git show --no-patch jalon-1`. Ces repères historiques ne valent pas vérification de l’état distant actuel.
 
-Ce jalon a été ajouté à la demande de l’utilisateur après le premier commit GitHub. Le commit de documentation qui suit le tag enregistre ce repère ; il ne modifie ni le code du jeu ni la cible du tag. Les huit tests précédemment réussis et les limites de vérification visuelle restent les références pour cette version.
+## Contexte pour reprendre le projet
 
-## Preuve de test — couleurs répétées
+Lire AGENTS.md puis les règles, l’historique et les dernières vérifications ci-dessus. Le jeu, le mode test et l’API sont implémentés ; les anciens résultats de six et huit tests décrivent les étapes initiales, pas l’état actuel des vérifications. Contrôler les fichiers et le dépôt réels avant toute intervention.
 
-- **Version testée avec l’identifiant du commit** : code-couleurs-1.0, tag `jalon-1`, commit `e0db0df1dd8c5d2cd2912a3ffa59bb7941efedf1` (fichiers du jeu vérifiés identiques).
-- **La situation de départ** : nouvelle partie, secret Rouge – Rouge – Bleu – Orange ; proposition Rouge – Rouge – Rouge – Rouge.
-- **Le résultat attendu** : 2 couleurs bien placées, 0 mal placée ; les deux rouges supplémentaires ne comptent pas.
-- **Le résultat obtenu** : conforme, 2 bien placées et 0 mal placée ; 1 essai utilisé, 9 restants, partie en cours.
-- **La limite** : test d’intégration sur interface simulée sous Node.js ; rendu et interactions dans un navigateur réel non vérifiés.
-
-## Questions ouvertes
-
-- Le jeu publié fonctionne-t-il correctement dans un navigateur réel, sur ordinateur et à une largeur de 360 px ?
-- Toutes les commandes sont-elles utilisables au clavier, notamment la sélection des couleurs et le mode test ?
-- Les lettres et les libellés permettent-ils de distinguer les couleurs sans dépendre uniquement de leur apparence ?
-- Les indices annoncés par un lecteur d’écran sont-ils compréhensibles ?
-
-## Correction d’une difficulté rencontrée avec Codex
-
-**Problème initial** : la première tentative de création de tous les fichiers en une seule commande a échoué sous Windows, car la commande était trop longue.
-
-**Preuve avant correction** : l’exécution a renvoyé « The filename or extension is too long. (os error 206) ».
-
-**Correction effectuée** : Codex a fractionné la création des fichiers en plusieurs commandes plus courtes. Cette contrainte a ensuite été ajoutée dans AGENTS.md.
-
-**Preuve après correction** : les sept fichiers du projet ont été créés et la première suite de six tests s’est exécutée avec succès, sans échec. Après l’ajout du mode test, la suite comporte huit tests réussis.
-
-**Limite** : cette correction concerne la procédure de création des fichiers, pas un défaut des règles du jeu. Les tests automatisés ne remplacent pas une vérification dans un navigateur réel.
+Respecter la consigne **« ne modifie rien d’autre à moins que je te le demande »** : limiter chaque intervention à la demande, à sa vérification et à sa documentation, maintenir README.md et enrichir AGENTS.md seulement d’enseignements utiles. Ne publier qu’à la demande de l’utilisateur. Le 16 décembre 2026, seule la présente synthèse locale du README est demandée.
