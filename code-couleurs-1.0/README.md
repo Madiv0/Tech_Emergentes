@@ -2,6 +2,8 @@
 
 Version actuelle : **1.0**, créée le 20 novembre 2026.
 
+Version finale du projet : [tag final](https://github.com/Madiv0/Tech_Emergentes/tree/final/code-couleurs-1.0) · [Jouer sur GitHub Pages](https://madiv0.github.io/Tech_Emergentes/code-couleurs-1.0/).
+
 Jeu de déduction en français inspiré de Mastermind. L’ordinateur est le **CODEUR** : il crée une combinaison secrète. Le joueur est le **DÉCODEUR** : il cherche à la trouver en un minimum de propositions.
 
 ## Jouer
